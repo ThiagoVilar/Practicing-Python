@@ -6,6 +6,9 @@ import re
 
 prescription = input('Enter the prescription description: ')
 
-number = re.search(r'\d+', prescription).group()
+match = re.search(r'\d+', prescription)
 
-print(f'The prescription number is: {number}')
+if match is None:
+    print('Your prescription does not contain a number.')
+else:
+    print(f'The prescription number is: {match.group()}')
